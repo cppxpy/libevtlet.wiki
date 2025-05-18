@@ -118,3 +118,9 @@ The [boost.asio reference documentation][asio-ref] provides further details.
 [asio-promise]: https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/overview/composition/promises.html
 
 <hr>
+
+## Overview
+
+> An asynchronous operation begins with a call to an [initiating function](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/asynchronous_operations.html), which starts the operation and returns to the caller immediately. This outstanding asynchronous operation proceeds concurrently without blocking the caller. When the externally observable side effects are fully established, a movable function object known as a [completion handler](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/CompletionHandler.html) provided in the initiating function call is queued for execution with the results, which may include the error code and other specific information. An asynchronous operation is said to be completed after the completion handler is queued.
+>
+> **Source:** [Networking Refresher](https://live.boost.org/doc/libs/1_88_0/libs/beast/doc/html/beast/using_io/asio_refresher.html), from [Beast documentation](https://live.boost.org/doc/libs/1_88_0/libs/beast/doc/html/index.html)
