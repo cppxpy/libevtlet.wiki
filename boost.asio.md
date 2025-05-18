@@ -3,7 +3,7 @@
 Boost Library: [Boost.Asio][asio-lib]<br/>
 Boost Documentation: [Boost.Asio][asio-docs]
 
-## Concepts
+## Topics
 
 This Wiki page will endeavor to provide an overview of existing documentation, with regards to concepts believed to be central to the architecture of [Boost.Asio][asio-lib].
 
@@ -19,6 +19,14 @@ Remarks
 >
 > **Source:** [Executors](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/overview/model/executors.html)
 
+Reference Types
+- [`basic_system_executor`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/basic_system_executor.html)
+    - Synopsis: _An executor that uses arbitrary threads._
+- [`system_executor`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/system_executor.html)
+    - Synopsis: _An executor that uses arbitrary threads._
+    - May comprise a reference implementation for `basic_system_executor`
+- ...
+
 <hr>
 
 ### Execution Context
@@ -33,6 +41,19 @@ also provides access to boost.asio service objects
 >
 > **Source:** [`execution_context`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/execution_context.html)
 
+Reference Types
+- [`execution_context`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/execution_context.html)
+    - Synopsis: _A context for function object execution._
+- [`io_context`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/io_context.html)
+    - Synopsis: _Provides core I/O functionality._
+- [`system_context`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/system_context.html)
+    - Synopsis: _The executor context for the system executor._
+- [`thread_pool`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/thread_pool.html) and [`static_thread_pool`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/static_thread_pool.html)
+    - `thread_pool` extends `execution_context`.
+    - [`thread_pool` constructors](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/thread_pool/thread_pool.html) allow for specifying the number of threads for the thread pool, or determining this number from a default.
+    - can be used with any of the top-level functions: [dispatch](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/dispatch.html), [post](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/post.html), [defer](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/defer.html).
+- ...
+
 <hr>
 
 ### Service
@@ -43,7 +64,10 @@ also provides access to boost.asio service objects
 
 <hr>
 
-### Coroutine (C++20 and boost.asio)
+### Coroutine
+
+Documentation for coroutines in C++20: [Coroutines (C++20)](https://en.cppreference.com/w/cpp/language/coroutines)
+- Keywords: `co_await`, `co_yield`, `co_return`
 
 
 > These facilities allow programs to implement asynchronous logic in a synchronous manner, in conjunction with the co_await keyword
