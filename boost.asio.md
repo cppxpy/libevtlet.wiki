@@ -51,7 +51,7 @@ Reference Types
 - [`thread_pool`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/thread_pool.html) and [`static_thread_pool`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/static_thread_pool.html)
     - `thread_pool` extends `execution_context`.
     - [`thread_pool` constructors](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/thread_pool/thread_pool.html) allow for specifying the number of threads for the thread pool, or determining this number from a default.
-    - can be used with any of the top-level functions: [dispatch](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/dispatch.html), [post](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/post.html), [defer](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/defer.html).
+    - As an _execution context_, the thread pool object can be used with any of the top-level functions: [dispatch](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/dispatch.html), [post](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/post.html), [defer](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/defer.html).
 - ...
 
 <hr>
