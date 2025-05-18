@@ -24,7 +24,7 @@ Reference Types
     - Synopsis: _An executor that uses arbitrary threads._
 - [`system_executor`](https://live.boost.org/doc/libs/1_88_0/doc/html/boost_asio/reference/system_executor.html)
     - Synopsis: _An executor that uses arbitrary threads._
-    - May comprise a reference implementation for `basic_system_executor`
+    - typedefed onto `basic_system_executor`
 - ...
 
 <hr>
