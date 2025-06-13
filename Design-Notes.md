@@ -43,6 +43,18 @@ It may be ideal if these messages could be produced from within some form of a m
 
 Refer to documentation for boost fiber and boost asio
 
+### Scheduler class
+- `boost::fibers::use_scheduling_algorithm<T >` for T ...
+    - (default, all fibers in main thread)
+    - `boost::fibers::algo::work_sharing`
+    - `boost::fibers::algo::work_stealing`
+    - other (user defined)
+- thread pool
+    - runtime option: thread pool size
+    - runtime option: eager worker thread creation (?) (default: false) 
+- thread shutdown 
+
+
 ## Integration with libev
 
 Topic: libev watcher types 
