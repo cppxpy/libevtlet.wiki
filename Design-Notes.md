@@ -32,13 +32,20 @@ The following may represent something of an internal/shareable notes page for li
 - If the cancellation flag is stored internal to the evt object, this may allow for the `func()` to check the "cancellation flag" during its runtime, e.g on each iteration of some routine
 - May add some more overhead to how the `func()` is dispatched, as well as for functions providing information about _state_ and _result value_ of the evt object. (State can be addressed with an enum flag denoting "cancelled"; An additional function can be added to check the cancelled state. `get()` or `get_err_info` could raise a `CancelledError` on such condition.)
 
+## Debug / Tracing
+
+Considering the present implementation of the evt_fiber and evt_cc types, and with regards to the lot of "Debug printout" messages in the source code: These message strings may serve some some purposes for analysis under tests, but may appear fairly distracting as towards the underlying API. 
+
+It may be ideal if these messages could be produced from within some form of a monitor thread, enabled only when direclty requested. The monitor thread could provide some form of a thread-safe event notifier function and may record the chron clock time when this function is called. This thread itself could operate as to produce the message output on stderr. (This might vaguely resemble the audit check support in Python). The calls to this monitor thread could be disabled when the source is compiled under `-DNDEBUG` 
+
+
 ## Scheduling
 
 Refer to documentation for boost fiber and boost asio
 
 ## Integration with libev
 
-Topic: Watcher types in libev
+Topic: libev watcher types 
 
 ## Integration with libuv
 
@@ -51,6 +58,23 @@ Topic: Similarities with watcher types in libev; Uniform interface in  methods a
 - doxygen
 - m.css
 - move current README content to doxygen pages
+
+Pages to provide:
+- At least one documentation page should be provided withn an overview of CMake cache variables availalbe under this project's CMake scripting
+- Move the cmake presets description from the README to a page here
+- Project history : move this from the README
+- "See Also" : Move this from the README; Note the similar content at the Wiki here
+- Assuming a stable API, something towards examples:  Using `evt` subclasses; Scheduling; ...
+
+## Testing - use Catch2
+
+This project has produced a couple of short `main()` programs under the testing directory. These would not comprise any from of comprehensive API tests.
+
+## Benchmarks / Performance Metrics
+
+[nonius](https://github.com/libnonius/nonius) could be used under tests, for purposes of benchmarking and performance analysis.
+
+This would serve to introduce a new cache option during build.
 
 ## Testing - CI at GitHub
 
