@@ -4,6 +4,19 @@ The following may represent something of an internal/shareable notes page for li
 
 # evt API updates
 
+## `evt` as iteration source / generator / pseudo-container
+
+The base `evt` class may provide a sort of event-like interface for calling a function asynchronously, with an an effect of producing exactly one result value and exactly one `done` state. 
+
+Using such as [`boost::this_fiber::yield()`](https://beta.boost.org/doc/libs/1_88_0/libs/fiber/doc/html/fiber/fiber_mgmt/this_fiber.html#this_fiber_yield) within `evt_fiber` virtual methods, or the methodology described in [_Context switching with call/cc_](https://live.boost.org/doc/libs/1_88_0/libs/context/doc/html/context/cc.html) for `evt_cc` virtual methods, it should be possible for the `evt::dispatch()` method to _yield_ without necessarily being _done_.
+
+The API could be updated to provide support for an `evt_gen` generator interface
+- This interface may be able to reuse the mutex and condition structures already provided for with the one-call evt implementations in `evt_fiber` and `evt_cc`
+- The methods `ready()` and `next()` could be added to `evt_gen` along with an update to the specification of `evt_gen::get()`
+- `evt_gen::get()` may continue to provide the current value produced under the `func()` <u>for some current iteration</u>, while `evt_gen::next()` would in effect consume the current value and _advance the generator_
+- Corresponding with any updates for exception handling and exception delivery towards  `get()`, both `evt_gen::next()` and `evt_gen::get()` may be specified as to throw some specific type of exception, such that may represent an analogy to Python's _stop iteration_ exception. 
+- The condition of "No further iterations" should be indicated to `evt_gen::dispatch()` by some consistent means. This could use a fiber future, for instance -- stored as a data member and accessible under some protected `get_future()` method, such as to be available to the `evt_gen::func()` implementation --- to be consumed by at most one call to either of `evt_gen::next()` or `evt_gen::get()`, generally via `evt_gen::dispatch()`. When this condition is reached, the `evt_gen` object would be considered `done` and the corresponding exception raised under any yielding call to `get()` or `next()`. As to whether the `evt_gen` object may also be considered as `excepted` in this case, this should probably not be so ... unless an exception would be produced under the  `evt_gen::func()` between the two instants of when the "no further iterations" condition is indicated and when the `evt_gen::func()` call has returned.
+
 ## Exception Capture
 
 - Use boost outcome with boost exception's err_info on exception from `func()`
@@ -31,12 +44,6 @@ The following may represent something of an internal/shareable notes page for li
 - Should allow for the `func()` to not be called within `dispatch()` if the cancellation flag has been set
 - If the cancellation flag is stored internal to the evt object, this may allow for the `func()` to check the "cancellation flag" during its runtime, e.g on each iteration of some routine
 - May add some more overhead to how the `func()` is dispatched, as well as for functions providing information about _state_ and _result value_ of the evt object. (State can be addressed with an enum flag denoting "cancelled"; An additional function can be added to check the cancelled state. `get()` or `get_err_info` could raise a `CancelledError` on such condition.)
-
-## Debug / Tracing
-
-Considering the present implementation of the evt_fiber and evt_cc types, and with regards to the lot of "Debug printout" messages in the source code: These message strings may serve some some purposes for analysis under tests, but may appear fairly distracting as towards the underlying API. 
-
-It may be ideal if these messages could be produced from within some form of a monitor thread, enabled only when direclty requested. The monitor thread could provide some form of a thread-safe event notifier function and may record the chron clock time when this function is called. This thread itself could operate as to produce the message output on stderr. (This might vaguely resemble the audit check support in Python). The calls to this monitor thread could be disabled when the source is compiled under `-DNDEBUG` 
 
 
 ## Scheduling
