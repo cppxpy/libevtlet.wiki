@@ -111,4 +111,18 @@ This would serve to introduce a new cache option during build.
 
 ## Testing - CI at GitHub
 
-- For the portable optional_t and exit scope handling: Run each unit series of test under the four possible combinations here, using the corresponding set of CMake definitions for each combination
+### Testing with Conditional API dependencies
+
+- For the portable optional_t and exit scope handling: Run each unit series of test under each of the four possible combinations here, using the corresponding set of CMake definitions for each combination
+
+### Testing with CMake Build Types
+
+- Run each of the `Debug`, `RelWithDebInfo`, and `Release` builds types (CMake) under GitHub Actions
+  - Ensure tests are run under all build types
+  - Provide a test series that can be run under `Release` builds
+    - TBD: Reusing tests for Catch2 under non-debug builds
+  - Run each of these builds under a corresponding CMake preset from the libevtlet project, for each supported build platform 
+    - Supported: Linux, MSVC
+    - TBD: Unsigned builds, absent of any Mac App Store credentials for OS X
+    - Concept: Testing the build preset configuration, while testing the build under each preset
+
