@@ -19,9 +19,20 @@ The API could be updated to provide support for an `evt_gen` generator interface
 
 ## Exception Capture
 
-- Use boost outcome with boost exception's err_info on exception from `func()`
+On any any _condition of exception_ from within the `evt::func()` call, some object should be made available as to indicate the _condition of exception_ to any `evt::get()` call. 
+
+Towards one approach:
+- Use boost outcome's `outcome` mechamism with an extension of boost exception's `err_info` to indicate the _failure condition_ 
 - declare `dispatch()` as `noexcept`
 - add `optional_t<err_info&> get_err_info()` returning a nullopt-initialized optional_t when none
+    - note: After some testing with `std::optional` and [beman/optional](https://github.com/bemanproject/optional/) it may seem that `optional_t<T&>` will _always copy_. As such, it might not be used as readily with any _non-copyable reference_ types such as the `fiber` type from boost fiber.
+    - Needs test: `evt<T>` with `T` denoting a reference type `S&` 
+        - Workaround/tested: Using a pointer type,  `T = S*`
+        - Also needs test: `evt<T>` for a _non-copyable reference_ type `T`, e.g if the `evt::func()` would return a boost fiber
+    - This quality of these two implementations of `optional_t` can be related to a context of each of the `evt_fiber` or `evt_cc` implementations, with regards to a concept of using `optional_t<T>` as the type for the internal storage of some return value from the `evt::func()`.
+    - In these two `evt` implementation classes, this quality has also been related -- in effect -- to how the "Done" state is determined for the `evt` object, moreover to how any synchronization is performed between the `dispatch()` and `get()` methods. In effect, the `evt` object is considered `done` in these implementations, once the  `optional_t<T> m_value` member has a value. (This is accompanied generally with the condition of a mutex being held while the state of the `m_value` is checked)
+    - In effect, this usage of `optional_t` allows for the `m_value` data member to be initialized without receiving the _result value_ for the `evt` instance. 
+   - If there may be some other approach for the `m_value` storage, such that could applicable for _non-copyable reference_ types, it could  be tested with an `optional_t<fiber&>` and ostensibly adopted as `optional_t<T&>`. Perhaps it could be applied similarly for an `optional_t<outcome_t<T>> m_value` instance, and such as to limit any copying of an initial `outcome_t<T>` object.
 - add `optional_t<bool> get_excepted()` returning a nullopt-initialized optional_t when not `done()`
 - re-raise any original exception under `get()`
 - Add a state flag, `STATE_EXCEPTED`
