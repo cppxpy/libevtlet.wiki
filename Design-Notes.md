@@ -6,7 +6,7 @@ The following may represent something of an internal/shareable notes page for li
 
 ## `evt` as iteration source / generator / pseudo-container
 
-The base `evt` class may provide a sort of event-like interface for calling a function asynchronously, with an an effect of producing exactly one result value and exactly one `done` state. 
+The base `evt` class may provide a sort of event-like interface for calling a function asynchronously, in a methodology like "call and yield until return", with an an effect of producing exactly one result value and exactly one `done` state for the called function. 
 
 Using such as [`boost::this_fiber::yield()`](https://beta.boost.org/doc/libs/1_88_0/libs/fiber/doc/html/fiber/fiber_mgmt/this_fiber.html#this_fiber_yield) within `evt_fiber` virtual methods, or the methodology described in [_Context switching with call/cc_](https://live.boost.org/doc/libs/1_88_0/libs/context/doc/html/context/cc.html) for `evt_cc` virtual methods, it should be possible for the `evt::dispatch()` method to _yield_ without necessarily being _done_.
 
