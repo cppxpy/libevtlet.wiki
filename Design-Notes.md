@@ -41,7 +41,7 @@ Towards one approach:
 ## Callbacks
 
 - Using boost intrusive, define a list-like _callback binder_ sequence (by default: empty, null initial pointer) for each `evt`.
-(TBD: When accessing this object for 'check and add or call now' or 'remove and call now', hold the lock being used for the condition variable)
+(TBD: When accessing this object for 'check and add or call now' or 'remove and call never / cancel', hold the lock being used for the condition variable)
 - Allow for callbacks to be defined as to be called after exception (receiving `err_info&`), or after completion (i.e without exception) (receiving `T&`), or after either case (receiving the `outcome&`)
 - Allow for callbacks to be removed from the callback sequence (Return `std::unique<callback_id_t>` on registration; Use the `callback_id_t*` for removal) returning false if no callback was removed
 - When calling each callback, remove and dispose the corresponding _callback binder_ (on success, or on exception)
